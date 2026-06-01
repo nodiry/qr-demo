@@ -1,0 +1,21 @@
+{
+  "name": "qr-studio-backend",
+  "version": "1.0.0",
+  "description": "QR Studio backend — Bun HTTP server for QR code generation",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "bun-types": "latest"
+  }
+}
