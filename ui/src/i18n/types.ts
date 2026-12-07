@@ -1,8 +1,7 @@
-export type Locale = "ko" | "en" | "ru";
+export type { Lang as Locale } from "./lang";
 
 export type Translations = {
   hero: {
-    badge: string;
     line1: string;
     line2: string;
     desc: string;
@@ -92,11 +91,5 @@ export type Translations = {
     prev: string;
     next: string;
     stepLabel: (n: number) => string;
-  };
-  footer: {
-    tagline: string;
-    viewSource: string;
-    openPlatform: string;
-    currentApp: string;
   };
 };

@@ -2,7 +2,6 @@ import type { Translations } from "../types";
 
 export const ru: Translations = {
   hero: {
-    badge: "QR Студия",
     line1: "Красивые QR-коды",
     line2: "за секунды",
     desc: "Создавайте QR-коды с пиксельной точностью — с градиентами, фигурами и логотипом.",
@@ -96,11 +95,5 @@ export const ru: Translations = {
     prev: "Назад",
     next: "Далее",
     stepLabel: (n) => `Шаг ${n} из 3`,
-  },
-  footer: {
-    tagline: "Бесплатный генератор QR-кодов с открытым исходным кодом",
-    viewSource: "Исходный код",
-    openPlatform: "Glasscube",
-    currentApp: "QR Студия",
   },
 };

@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Link, Type, HelpCircle } from "lucide-react";
+import { Link, Type, HelpCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +8,6 @@ import { Separator } from "@/components/ui/separator";
 import { QRPreview } from "./QRPreview";
 import { CustomizationPanel } from "./CustomizationPanel";
 import { HowItWorks } from "./HowItWorks";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useQRGeneration } from "@/hooks/useQRGeneration";
 import { DEFAULT_CONFIG } from "@/types/index";
 import { useI18n } from "@/i18n";
@@ -42,32 +41,21 @@ export function QRGenerator() {
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center text-center space-y-3"
         >
-          {/* Top nav row */}
-          <div className="w-full flex items-center justify-between mb-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium">
-              <Sparkles className="h-3 w-3" />
-              {t.hero.badge}
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowHowItWorks(true)}
-                className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground gap-1.5"
-              >
-                <HelpCircle className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t.howItWorks.button}</span>
-              </Button>
-              <LanguageSwitcher />
-            </div>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             <span className="gradient-text">{t.hero.line1}</span>
             <br />
             <span className="text-foreground/80">{t.hero.line2}</span>
           </h1>
           <p className="text-muted-foreground text-sm max-w-md">{t.hero.desc}</p>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowHowItWorks(true)}
+            className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground gap-1.5"
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+            {t.howItWorks.button}
+          </Button>
         </motion.div>
 
         {/* Input area */}

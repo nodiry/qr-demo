@@ -2,7 +2,6 @@ import type { Translations } from "../types";
 
 export const ko: Translations = {
   hero: {
-    badge: "QR 스튜디오",
     line1: "아름다운 QR 코드를",
     line2: "몇 초 만에",
     desc: "그라디언트, 맞춤형 모양, 로고로 픽셀 퍼펙트한 QR 코드를 만들어보세요.",
@@ -92,11 +91,5 @@ export const ko: Translations = {
     prev: "이전",
     next: "다음",
     stepLabel: (n) => `${n} / 3단계`,
-  },
-  footer: {
-    tagline: "무료 오픈소스 QR 코드 생성기",
-    viewSource: "소스 코드",
-    openPlatform: "Glasscube",
-    currentApp: "QR 스튜디오",
   },
 };
