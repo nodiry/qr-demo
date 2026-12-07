@@ -17,7 +17,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 text-sm">
-        <a href="https://glasscube.uz" className="flex min-w-0 items-center gap-2">
+        <a href="/" className="flex min-w-0 items-center gap-2">
           <img src="/favicon.png" alt="" className="h-7 w-7 shrink-0" />
           <span className="truncate font-bold tracking-tight">
             glasscube <span className="font-medium text-muted-foreground">QR Studio</span>
@@ -45,12 +45,10 @@ export function Cooked() {
     <footer className="mt-8 border-t border-border/40 px-4 py-6 text-center text-xs text-muted-foreground">
       {before}
       <a
-        href="https://github.com/nodiry"
-        target="_blank"
-        rel="noreferrer"
+        href="https://glasscube.uz"
         className="text-foreground underline underline-offset-4"
       >
-        Nodiry
+        glasscube
       </a>
       {after}
     </footer>
