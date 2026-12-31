@@ -74,8 +74,7 @@ export const uz: Translations = {
     copyTooltip: "Data URL nusxalash",
     copied: "Nusxalandi!",
     share: "Ulashish",
-    retry: "Qayta urinish",
-    generating: "Yaratilmoqda…",
+    tooLong: "Bitta QR kod uchun matn juda uzun. Uni qisqartiring yoki xatolarni tuzatish darajasini pasaytiring.",
   },
   howItWorks: {
     button: "Qanday ishlaydi",

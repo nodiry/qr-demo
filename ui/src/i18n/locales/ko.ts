@@ -74,8 +74,7 @@ export const ko: Translations = {
     copyTooltip: "데이터 URL 복사",
     copied: "복사됨!",
     share: "공유",
-    retry: "다시 시도",
-    generating: "생성 중…",
+    tooLong: "QR 코드 하나에 담기에는 내용이 너무 길어요. 내용을 줄이거나 오류 정정 수준을 낮춰 주세요.",
   },
   howItWorks: {
     button: "사용 방법",

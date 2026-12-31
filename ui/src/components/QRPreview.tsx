@@ -9,13 +9,11 @@ import { useI18n } from "@/i18n";
 
 interface Props {
   svg: string | null;
-  loading: boolean;
-  error: string | null;
+  tooLong: boolean;
   hasText: boolean;
-  onRegenerate: () => void;
 }
 
-export function QRPreview({ svg, loading, error, hasText, onRegenerate }: Props) {
+export function QRPreview({ svg, tooLong, hasText }: Props) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [pngLoading, setPngLoading] = useState(false);
@@ -61,27 +59,7 @@ export function QRPreview({ svg, loading, error, hasText, onRegenerate }: Props)
         <div className="relative w-full max-w-sm aspect-square">
           <div className="w-full h-full rounded-2xl border border-border glass flex items-center justify-center overflow-hidden glow-ring">
             <AnimatePresence mode="wait">
-              {loading && (
-                <motion.div
-                  key="loading"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <div className="flex flex-col items-center gap-3">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                    >
-                      <RefreshCw className="h-8 w-8 text-primary/60" />
-                    </motion.div>
-                    <span className="text-xs text-muted-foreground">{t.preview.generating}</span>
-                  </div>
-                </motion.div>
-              )}
-
-              {error && !loading && (
+              {tooLong && (
                 <motion.div
                   key="error"
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -90,14 +68,11 @@ export function QRPreview({ svg, loading, error, hasText, onRegenerate }: Props)
                   className="flex flex-col items-center gap-3 p-6 text-center"
                 >
                   <AlertCircle className="h-10 w-10 text-destructive/70" />
-                  <p className="text-sm text-muted-foreground max-w-48">{error}</p>
-                  <Button variant="outline" size="sm" onClick={onRegenerate}>
-                    {t.preview.retry}
-                  </Button>
+                  <p className="text-sm text-muted-foreground max-w-48">{t.preview.tooLong}</p>
                 </motion.div>
               )}
 
-              {!hasText && !loading && !error && (
+              {!hasText && (
                 <motion.div
                   key="empty"
                   initial={{ opacity: 0 }}
@@ -112,7 +87,7 @@ export function QRPreview({ svg, loading, error, hasText, onRegenerate }: Props)
                 </motion.div>
               )}
 
-              {svg && !loading && (
+              {svg && (
                 <motion.div
                   key="qr"
                   initial={{ opacity: 0, scale: 0.92 }}
@@ -132,7 +107,7 @@ export function QRPreview({ svg, loading, error, hasText, onRegenerate }: Props)
             </AnimatePresence>
           </div>
 
-          {svg && !loading && (
+          {svg && (
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}

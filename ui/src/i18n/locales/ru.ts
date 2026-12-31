@@ -78,8 +78,7 @@ export const ru: Translations = {
     copyTooltip: "Копировать URL данных",
     copied: "Скопировано!",
     share: "Поделиться",
-    retry: "Повторить",
-    generating: "Генерация…",
+    tooLong: "Слишком много текста для одного QR-кода. Сократите его или уменьшите коррекцию ошибок.",
   },
   howItWorks: {
     button: "Как это работает",

@@ -74,8 +74,7 @@ export const en: Translations = {
     copyTooltip: "Copy data URL",
     copied: "Copied!",
     share: "Share",
-    retry: "Retry",
-    generating: "Generating…",
+    tooLong: "Too much text for one QR code. Shorten it or lower the error correction.",
   },
   howItWorks: {
     button: "How it works",

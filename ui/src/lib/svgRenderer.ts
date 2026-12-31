@@ -1,4 +1,4 @@
-import type { QROptions, DotStyle, CornerSquareStyle, CornerDotStyle } from "../types/index.ts";
+import type { QRConfig, DotStyle, CornerSquareStyle, CornerDotStyle } from "@/types/index";
 
 // Finder pattern occupies a 7×7 block at three corners.
 // We also skip the 1-module separator row/col adjacent to each block.
@@ -90,9 +90,10 @@ function renderFinderPattern(
   return outerRect + midRect + innerDot;
 }
 
-export function buildSVG(matrix: number[][], opts: QROptions): string {
+export function buildSVG(matrix: number[][], opts: QRConfig): string {
   const n = matrix.length;
-  const { size, margin, foreground, background, gradient, logo, logoSize, logoRadius } = opts;
+  const { size, margin, foreground, background, logo, logoSize, logoRadius } = opts;
+  const gradient = opts.useGradient ? opts.gradient : undefined;
 
   const totalModules = n + margin * 2;
   const ms = size / totalModules; // module size in px

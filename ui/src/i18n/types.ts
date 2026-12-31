@@ -74,8 +74,7 @@ export type Translations = {
     copyTooltip: string;
     copied: string;
     share: string;
-    retry: string;
-    generating: string;
+    tooLong: string;
   };
   howItWorks: {
     button: string;

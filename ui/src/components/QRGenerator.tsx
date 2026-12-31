@@ -30,7 +30,7 @@ export function QRGenerator() {
     setConfig((prev) => ({ ...prev, ...partial }));
   }, []);
 
-  const { svg, loading, error, regenerate } = useQRGeneration(config);
+  const { svg, tooLong } = useQRGeneration(config);
 
   return (
     <>
@@ -168,10 +168,8 @@ export function QRGenerator() {
             </div>
             <QRPreview
               svg={svg}
-              loading={loading}
-              error={error}
+              tooLong={tooLong}
               hasText={config.text.trim().length > 0}
-              onRegenerate={regenerate}
             />
           </div>
         </motion.div>

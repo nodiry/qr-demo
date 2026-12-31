@@ -26,10 +26,7 @@ bun run test:watch # watch mode
 bun run test:coverage
 ```
 
-15 tests across:
-- `src/lib/utils.test.ts` — utility functions
-- `src/lib/api.test.ts` — API layer with fetch mocking
-- `src/hooks/useDebounce.test.ts` — hook with fake timers
+Tests are next to the code, in `*.test.ts`.
 
 ## Building
 
@@ -39,10 +36,6 @@ bun run preview    # serve the dist/
 ```
 
 ## Environment
-
-| Variable | Default | Description |
-|---|---|---|
-| `VITE_API_URL` | `http://localhost:3001` | Backend base URL |
 
 The name, logo and link settings are in the [main README](../README.md#environment-variables).
 
@@ -56,5 +49,5 @@ The name, logo and link settings are in the [main README](../README.md#environme
 | `ColorPicker` | Hex colors + gradient builder |
 | `DotStylePicker` | Visual style selector for dots and corners |
 | `LogoUpload` | Drag-and-drop logo with size controls |
-| `useQRGeneration` | Debounced API call + loading/error state |
+| `useQRGeneration` | QR code for the current settings |
 | `useDebounce` | Generic debounce hook |

@@ -10,7 +10,7 @@ check() {
   fi
 }
 
-export VITE_APP_NAME="Acme Codes" VITE_API_URL="https://api.acme.test" VITE_LOGO_URL="" VITE_ANALYTICS_URL=""
+export VITE_APP_NAME="Acme Codes" VITE_LOGO_URL="" VITE_ANALYTICS_URL=""
 export VITE_COMPANY_NAME="Acme" VITE_COMPANY_URL="https://acme.test" VITE_REPO_URL="https://acme.test/repo" VITE_SITE_URL="https://qr.acme.test"
 check
 # Fallbacks only end up in the build when the optional settings are empty
