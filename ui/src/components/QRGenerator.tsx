@@ -14,7 +14,7 @@ import { useI18n } from "@/i18n";
 import type { QRConfig } from "@/types/index";
 
 const EXAMPLE_URLS = [
-  "https://glasscube.uz",
+  import.meta.env.VITE_COMPANY_URL || "https://example.com",
   "https://github.com",
   "https://twitter.com",
   "mailto:hello@example.com",

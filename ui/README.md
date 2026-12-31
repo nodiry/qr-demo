@@ -44,6 +44,8 @@ bun run preview    # serve the dist/
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:3001` | Backend base URL |
 
+The name, logo and link settings are in the [main README](../README.md#environment-variables).
+
 ## Component overview
 
 | Component | Purpose |

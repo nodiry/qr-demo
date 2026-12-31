@@ -2,7 +2,13 @@ import { useI18n } from "@/i18n";
 import { COOKED } from "@/i18n/kitchen";
 import { LangMenu } from "@/components/LangMenu";
 
-const REPO = "https://github.com/nodiry/qr-demo";
+const {
+  VITE_APP_NAME: APP,
+  VITE_LOGO_URL: LOGO,
+  VITE_COMPANY_NAME: COMPANY,
+  VITE_COMPANY_URL: COMPANY_URL,
+  VITE_REPO_URL: REPO,
+} = import.meta.env;
 const link =
   "flex items-center gap-1.5 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground";
 
@@ -18,20 +24,30 @@ export function TopBar() {
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 text-sm">
         <a href="/" className="flex min-w-0 items-center gap-2">
-          <img src="/favicon.png" alt="" className="h-7 w-7 shrink-0" />
+          <img src={LOGO} alt="" className="h-7 w-7 shrink-0" />
           <span className="truncate font-bold tracking-tight">
-            glasscube <span className="font-medium text-muted-foreground">QR Studio</span>
+            {COMPANY ? (
+              <>
+                {COMPANY} <span className="font-medium text-muted-foreground">{APP}</span>
+              </>
+            ) : (
+              APP
+            )}
           </span>
         </a>
         <nav className="flex shrink-0 items-center">
           <LangMenu lang={locale} setLang={setLocale} />
-          <a href={REPO} target="_blank" rel="noreferrer" className={link}>
-            <Github />
-            <span className="hidden sm:inline">GitHub</span>
-          </a>
-          <a href="https://glasscube.uz" className={link}>
-            glasscube.uz
-          </a>
+          {REPO && (
+            <a href={REPO} target="_blank" rel="noreferrer" className={link}>
+              <Github />
+              <span className="hidden sm:inline">GitHub</span>
+            </a>
+          )}
+          {COMPANY_URL && (
+            <a href={COMPANY_URL} className={link}>
+              {new URL(COMPANY_URL).host}
+            </a>
+          )}
         </nav>
       </div>
     </header>
@@ -40,16 +56,18 @@ export function TopBar() {
 
 export function Cooked() {
   const { locale } = useI18n();
+  if (!COMPANY) return null;
   const [before, after] = COOKED[locale];
   return (
     <footer className="mt-8 border-t border-border/40 px-4 py-6 text-center text-xs text-muted-foreground">
       {before}
-      <a
-        href="https://glasscube.uz"
-        className="text-foreground underline underline-offset-4"
-      >
-        glasscube
-      </a>
+      {COMPANY_URL ? (
+        <a href={COMPANY_URL} className="text-foreground underline underline-offset-4">
+          {COMPANY}
+        </a>
+      ) : (
+        COMPANY
+      )}
       {after}
     </footer>
   );

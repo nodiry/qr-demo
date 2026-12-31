@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n";
 
 function TypingInput({ active }: { active: boolean }) {
   const [typed, setTyped] = useState("");
-  const target = "https://glasscube.uz";
+  const target = import.meta.env.VITE_COMPANY_URL || "https://example.com";
 
   useEffect(() => {
     if (!active) { setTyped(""); return; }
@@ -43,7 +43,7 @@ function TypingInput({ active }: { active: boolean }) {
         />
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {["github.com", "twitter.com", "glasscube.uz"].map((url) => (
+        {["github.com", "twitter.com", "example.com"].map((url) => (
           <div key={url} className="text-[10px] px-2 py-0.5 rounded-full border border-border bg-muted/20 text-muted-foreground">
             {url}
           </div>

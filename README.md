@@ -96,7 +96,7 @@ bun run dev          # → http://localhost:3001
 
 ```bash
 cd ui
-cp .env.example .env  # set VITE_API_URL
+cp .env.example .env  # your name, links and API address
 bun install
 bun run dev           # → http://localhost:5173
 # Routing: / redirects to /ko, also /en and /ru
@@ -161,13 +161,29 @@ cd ui  && bun test        # 15 frontend tests (Vitest)
 ```
 PORT=3001
 HOST=0.0.0.0
-ALLOWED_ORIGINS=https://qr.glasscube.uz
+ALLOWED_ORIGINS=https://qr.example.com
 ```
 
-**UI** (`.env`):
-```
-VITE_API_URL=https://qapi.glasscube.uz
-```
+**UI** (`.env`, or the project settings on Vercel). They are read at build time, so rebuild after a change:
+
+| Variable | What it changes |
+|---|---|
+| `VITE_API_URL` | Address of your API |
+| `VITE_APP_NAME` | Product name, in the header and the page title |
+| `VITE_COMPANY_NAME` | Name before the product name and in the footer. Empty hides the footer |
+| `VITE_COMPANY_URL` | Link to your main site, also the first example link |
+| `VITE_REPO_URL` | GitHub link in the header. Empty hides it |
+| `VITE_LOGO_URL` | Logo and tab icon. Empty uses `ui/public/logo.svg` |
+| `VITE_SITE_URL` | Public address of the UI, for search engines and link previews |
+| `VITE_ANALYTICS_URL` | Address of an analytics script. Empty loads nothing |
+
+## Make it yours
+
+1. Clone it, copy both `.env.example` files to `.env` and fill them in.
+2. Replace `ui/public/logo.svg`, or set `VITE_LOGO_URL`.
+3. Change the colors at the top of `ui/src/index.css` and the texts in `ui/src/i18n/locales/`.
+
+`cd ui && bun run check:brand` builds the app as "Acme" and fails if the original brand is still in it.
 
 ### Nginx rate limiting
 
@@ -219,7 +235,7 @@ Balances responsiveness with server load. Each configuration change waits 750ms 
 | Live app | [qr.glasscube.uz](https://qr.glasscube.uz) |
 | API | [qapi.glasscube.uz](https://qapi.glasscube.uz) |
 | Platform | [glasscube.uz](https://glasscube.uz) |
-| Source | [github.com/glasscubeio/qr-demo](https://github.com/glasscubeio/qr-demo) |
+| Source | [github.com/nodiry/qr-demo](https://github.com/nodiry/qr-demo) |
 
 ---
 
