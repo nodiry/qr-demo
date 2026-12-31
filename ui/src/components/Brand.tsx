@@ -2,13 +2,11 @@ import { useI18n } from "@/i18n";
 import { COOKED } from "@/i18n/kitchen";
 import { LangMenu } from "@/components/LangMenu";
 
-const {
-  VITE_APP_NAME: APP,
-  VITE_LOGO_URL: LOGO,
-  VITE_COMPANY_NAME: COMPANY,
-  VITE_COMPANY_URL: COMPANY_URL,
-  VITE_REPO_URL: REPO,
-} = import.meta.env;
+const APP = import.meta.env.VITE_APP_NAME;
+const LOGO = import.meta.env.VITE_LOGO_URL;
+const COMPANY = import.meta.env.VITE_COMPANY_NAME;
+const COMPANY_URL = import.meta.env.VITE_COMPANY_URL;
+const REPO = import.meta.env.VITE_REPO_URL;
 const link =
   "flex items-center gap-1.5 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground";
 
