@@ -1,10 +1,14 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { I18nProvider } from "@/i18n";
 import { QRGenerator } from "@/components/QRGenerator";
 import { Cooked, TopBar } from "@/components/Brand";
-import { detectLang } from "@/i18n/lang";
+import { StatusPage } from "@/components/StatusPage";
+import { LANGS, detectLang, type Lang } from "@/i18n/lang";
 
 function LocalizedApp() {
+  const { lang } = useParams();
+  if (!LANGS.includes(lang as Lang)) return <StatusPage code={404} />;
+
   return (
     <I18nProvider>
       <div className="min-h-dvh bg-background flex flex-col">
@@ -35,7 +39,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to={`/${detectLang()}`} replace />} />
         <Route path="/:lang" element={<LocalizedApp />} />
-        <Route path="*" element={<Navigate to={`/${detectLang()}`} replace />} />
+        <Route path="*" element={<StatusPage code={404} />} />
       </Routes>
     </BrowserRouter>
   );
